@@ -209,5 +209,14 @@ export function window(name: string): LayerCommand {
  * Shortcut for "Open an app" command (of which there are a bunch)
  */
 export function app(name: string): LayerCommand {
-  return open(`-a '${name}.app'`);
+  const escapedName = name.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+
+  return {
+    to: [
+      {
+        shell_command: `/opt/homebrew/bin/hs -c 'hs.application.launchOrFocus("${escapedName}")'`,
+      },
+    ],
+    description: `Open ${name}`,
+  };
 }
